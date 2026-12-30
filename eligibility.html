@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h1>Eligibility Checker</h1><p>The system compares your profile with each active scholarship.</p>
+{% for s, ok, reasons in results %}<article class="result"><h2>{{ s.name }}</h2>{% if ok %}<span class="good">Eligible</span><p>You can proceed to the application page.</p><a class="button" href="{{ url_for('apply', scholarship_id=s.id) }}">Apply</a>{% else %}<span class="bad">Not eligible</span><ul>{% for reason in reasons %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}</article>{% endfor %}{% endblock %}

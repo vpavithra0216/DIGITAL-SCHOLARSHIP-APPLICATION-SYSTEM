@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}ScholarHub{% endblock %}{% block content %}
+<section class="hero"><div><span class="tag">Scholarship Management Portal</span><h1>Find scholarships. Check eligibility. Apply with confidence.</h1>
+<p>A student and admin portal for scholarship applications, document verification and application tracking.</p>
+<a class="button" href="{{ url_for('register') }}">Get Started</a> <a class="button secondary" href="{{ url_for('login') }}">Login</a></div>
+<div class="hero-stat"><h2>5+</h2>Scholarship categories<hr><h2>100%</h2>Application tracking<hr><h2>24/7</h2>Student access</div></section>
+<h2>Available scholarships</h2><div class="grid">{% for s in scholarships %}<article><h3>{{ s.name }}</h3><p>{{ s.description }}</p><b>₹{{ "%.0f"|format(s.amount) }}</b><p>Deadline: {{ s.deadline or "Not specified" }}</p></article>{% else %}<p>No scholarships published yet.</p>{% endfor %}</div>
+{% endblock %}

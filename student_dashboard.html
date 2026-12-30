@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1>Student Dashboard</h1><p>Welcome, {{ current_user.username }}.</p>
+<div class="grid stats"><article><h2>{{ scholarships|length }}</h2>Available scholarships</article><article><h2>{{ eligible|length }}</h2>Eligible scholarships</article><article><h2>{{ applications|length }}</h2>Applications</article>
+<article><h2>{{ applications|selectattr('status','equalto','Approved')|list|length }}</h2>Approved</article></div>
+<p><a class="button" href="{{ url_for('profile') }}">Update Profile</a> <a class="button secondary" href="{{ url_for('eligibility') }}">Check Eligibility</a></p>
+<h2>My Applications</h2><table><tr><th>Scholarship</th><th>Submitted</th><th>Status</th><th>Remarks</th></tr>
+{% for a in applications %}<tr><td>{{ a.scholarship.name }}</td><td>{{ a.submitted_on }}</td><td><span class="status">{{ a.status }}</span></td><td>{{ a.remarks or "—" }}</td></tr>{% else %}<tr><td colspan="4">No applications submitted yet.</td></tr>{% endfor %}</table>{% endblock %}

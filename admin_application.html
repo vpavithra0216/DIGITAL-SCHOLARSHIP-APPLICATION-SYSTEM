@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<section class="panel"><h1>Application #{{ application.id }}</h1>
+<p><b>Student:</b> {{ application.applicant.username }} · <b>Scholarship:</b> {{ application.scholarship.name }}</p>
+<p><b>Amount requested:</b> ₹{{ application.amount_requested }}</p><p><b>Reason:</b> {{ application.reason }}</p>
+<h3>Uploaded documents</h3><ul>{% for d in application.documents %}<li>{{ d.document_type }} — {{ d.filename }}</li>{% else %}<li>No documents uploaded.</li>{% endfor %}</ul>
+<form method="post"><label>Application status</label><select name="status">{% for s in ["Pending","Under Review","Approved","Rejected"] %}<option {% if application.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<label>Remarks / rejection reason</label><textarea name="remarks">{{ application.remarks or "" }}</textarea><button>Update Application</button></form></section>{% endblock %}

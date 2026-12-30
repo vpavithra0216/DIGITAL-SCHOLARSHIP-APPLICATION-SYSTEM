@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1>Admin Dashboard</h1><div class="grid stats"><article><h2>{{ student_count }}</h2>Students</article><article><h2>{{ applications|length }}</h2>Applications</article>
+{% for status, count in counts.items() %}<article><h2>{{ count }}</h2>{{ status }}</article>{% endfor %}</div>
+<h2>Applications</h2><table><tr><th>ID</th><th>Student</th><th>Scholarship</th><th>Status</th><th>Action</th></tr>
+{% for a in applications %}<tr><td>{{ a.id }}</td><td>{{ a.applicant.username }}</td><td>{{ a.scholarship.name }}</td><td>{{ a.status }}</td><td><a href="{{ url_for('admin_application', application_id=a.id) }}">Review</a></td></tr>{% else %}<tr><td colspan="5">No applications.</td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<section class="panel"><h1>Apply for {{ scholarship.name }}</h1><p>Scholarship amount: ₹{{ "%.0f"|format(scholarship.amount) }} · Deadline: {{ scholarship.deadline or "Not specified" }}</p>
+<form method="post" enctype="multipart/form-data"><label>Amount requested (₹)</label><input type="number" min="1" step="0.01" name="amount_requested" required>
+<label>Why are you applying?</label><textarea name="reason" required></textarea><h3>Required documents</h3>
+{% for doc in docs %}<label>{{ doc }} (PDF, PNG or JPG)</label><input type="file" name="document_{{ doc }}" accept=".pdf,.png,.jpg,.jpeg">{% endfor %}
+<button>Submit Application</button></form></section>{% endblock %}
